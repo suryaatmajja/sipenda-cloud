@@ -1,4 +1,4 @@
-import { Cloud, Folder, Plus, Trash2, UserRound, LogOut } from "lucide-react";
+import { Folder, Plus, Trash2, UserRound, LogOut } from "lucide-react";
 
 const Sidebar = ({
   buckets,
@@ -14,16 +14,16 @@ const Sidebar = ({
   return (
     <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 flex-col border-r border-slate-200 bg-white md:flex">
       {/* Logo */}
-      <div className="shrink-0 p-6">
-        <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-blue-600 p-2 text-white">
-            <Cloud size={25} />
-          </div>
+      <div className="mb-10 flex items-center gap-3">
+        <img
+          src="/Logo-icon.png"
+          alt="EduCloud Logo"
+          className="h-10 w-10 object-contain"
+        />
 
-          <div>
-            <h1 className="text-lg font-bold">SIPENDA</h1>
-            <p className="text-xs text-slate-500">Cloud Storage</p>
-          </div>
+        <div>
+          <h1 className="text-lg font-bold text-slate-800">Sipenda Storage</h1>
+          <p className="text-xs text-slate-500">Academic Document Management</p>
         </div>
       </div>
 
