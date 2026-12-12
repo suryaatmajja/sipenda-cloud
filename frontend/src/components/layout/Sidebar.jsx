@@ -14,16 +14,26 @@ const Sidebar = ({
   return (
     <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 flex-col border-r border-slate-200 bg-white md:flex">
       {/* Logo */}
-      <div className="mb-10 flex items-center gap-3">
-        <img
-          src="/Logo-icon.png"
-          alt="EduCloud Logo"
-          className="h-10 w-10 object-contain"
-        />
+      <div className="px-6 pt-7 pb-8">
+        <div className="flex items-center gap-3">
+          {/* Logo Container */}
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 p-1.5 ring-1 ring-blue-100">
+            <img
+              src="/Logo-icon.png"
+              alt="Sipenda Cloud Logo"
+              className="h-full w-full object-contain"
+            />
+          </div>
 
-        <div>
-          <h1 className="text-lg font-bold text-slate-800">Sipenda Storage</h1>
-          <p className="text-xs text-slate-500">Academic Document Management</p>
+          {/* Brand Text */}
+          <div className="min-w-0">
+            <h1 className="text-lg font-bold tracking-tight text-slate-800">
+              Sipenda <span className="text-blue-600">Cloud</span>
+            </h1>
+            <p className="mt-0.5 text-[10px] font-medium tracking-wide text-slate-400">
+              ACADEMIC STORAGE SYSTEM
+            </p>
+          </div>
         </div>
       </div>
 
