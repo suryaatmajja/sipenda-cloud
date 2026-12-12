@@ -19,14 +19,20 @@ app.get("/", (req, res) => {
   });
 });
 
-// Bucket API
+// API routes
 app.use("/api/buckets", bucketRoutes);
 app.use("/api/folders", folderRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use("/api/files", fileRoutes);
 
-const PORT = process.env.PORT || 5000;
+// Menjalankan server secara lokal
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+// Export aplikasi untuk Vercel
+module.exports = app;
