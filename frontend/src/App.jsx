@@ -212,17 +212,13 @@ function App() {
   };
 
   // Membuat folder
-  const handleCreateFolder = async () => {
-    const folderName = window.prompt("Masukkan nama folder:");
-    if (!folderName?.trim() || !selectedBucket) return;
-
+  const handleCreateFolder = async (folderName) => {
     try {
-      await createFolder(selectedBucket, folderName.trim(), currentPath);
-      setMessage("Folder berhasil dibuat.");
-      setError("");
+      await createFolder(selectedBucket, folderName, currentPath);
+
       await loadContents();
-    } catch (err) {
-      setError(err.message || "Gagal membuat folder.");
+    } catch (error) {
+      alert(error.message);
     }
   };
 
