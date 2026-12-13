@@ -163,17 +163,12 @@ function App() {
   }, [user, selectedBucket, currentPath]);
 
   // Membuat bucket
-  const handleCreateBucket = async () => {
-    const name = window.prompt("Masukkan nama bucket:");
-    if (!name?.trim()) return;
-
+  const handleCreateBucket = async (name) => {
     try {
-      await createBucket(name.trim());
-      setMessage("Bucket berhasil dibuat.");
-      setError("");
+      await createBucket(name);
       await loadBuckets();
-    } catch (err) {
-      setError(err.message || "Gagal membuat bucket.");
+    } catch (error) {
+      alert(error.message);
     }
   };
 
