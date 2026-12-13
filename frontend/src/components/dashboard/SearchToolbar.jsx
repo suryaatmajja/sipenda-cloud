@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Search, Plus, Upload, FolderPlus, X } from "lucide-react";
 
 const SearchToolbar = ({
@@ -11,6 +11,7 @@ const SearchToolbar = ({
 }) => {
   const [showFolderModal, setShowFolderModal] = useState(false);
   const [folderName, setFolderName] = useState("");
+  const fileInputRef = useRef(null);
 
   const handleCreateFolder = (e) => {
     e.preventDefault();
@@ -72,12 +73,19 @@ const SearchToolbar = ({
 
             <button
               type="button"
-              onClick={onUpload}
+              onClick={() => fileInputRef.current?.click()}
               className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
             >
               <Upload size={17} />
               Upload File
             </button>
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              className="hidden"
+              onChange={onUpload}
+            />
           </div>
         )}
       </div>
